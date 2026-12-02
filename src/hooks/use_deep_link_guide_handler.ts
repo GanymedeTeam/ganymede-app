@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
 import { OpenGuideStep } from '@/ipc/bindings.ts'
-import { onOpenGuideRequest } from '@/ipc/deep_link.ts'
+import { onOpenGuideRequest, takePendingOpenGuide } from '@/ipc/deep_link.ts'
 import { guideExists } from '@/ipc/guides.ts'
 import { useDownloadGuideFromServer } from '@/mutations/download_guide_from_server.mutation.ts'
 
@@ -105,7 +105,18 @@ export function useDeepLinkGuideHandler() {
   // oxlint-enable react-hooks/exhaustive-deps
 
   useEffect(() => {
-    const unlisten = onOpenGuideRequest(handleDeepLink)
+    const unlisten = onOpenGuideRequest((guideId, step) => {
+      takePendingOpenGuide().catch(() => {})
+      handleDeepLink(guideId, step)
+    })
+
+    takePendingOpenGuide()
+      .then((request) => {
+        if (request) {
+          handleDeepLink(request.guideId, request.step)
+        }
+      })
+      .catch((err) => console.error('Failed to take pending guide request:', err))
 
     return () => {
       unlisten.then((cb) => cb())
