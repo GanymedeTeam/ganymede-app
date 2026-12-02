@@ -184,12 +184,12 @@ msgid "Cet outil a pour but de vous assister tout au long de votre aventure sur 
 msgstr "¡Esta herramienta tiene como objetivo asistirte durante toda tu aventura en <0>Dofus</0>!"
 
 #. placeholder {0}: match[1]
-#: src/lib/error_formatter.tsx:297
+#: src/lib/error_formatter.tsx:298
 msgid "Champ inconnu : {0}"
 msgstr "Campo desconocido: {0}"
 
 #. placeholder {0}: match[1]
-#: src/lib/error_formatter.tsx:286
+#: src/lib/error_formatter.tsx:287
 msgid "Champ manquant : {0}"
 msgstr "Campo que falta: {0}"
 
@@ -270,15 +270,15 @@ msgstr "Companion Dofus"
 msgid "Confirmer l'envoi du rapport"
 msgstr "Confirmar el envío del informe"
 
-#: src/lib/error_formatter.tsx:708
+#: src/lib/error_formatter.tsx:717
 msgid "Contenu de l'almanax invalide"
 msgstr "Contenido del almanaque inválido"
 
-#: src/lib/error_formatter.tsx:724
+#: src/lib/error_formatter.tsx:733
 msgid "Contenu de l'objet invalide"
 msgstr "Contenido del objeto inválido"
 
-#: src/lib/error_formatter.tsx:460
+#: src/lib/error_formatter.tsx:461
 msgid "Contenu de la liste des guides invalide"
 msgstr "Contenido de la lista de guías inválido"
 
@@ -286,11 +286,11 @@ msgstr "Contenido de la lista de guías inválido"
 msgid "Contenu de la note.{linesBreak}Depuis le menu précédent, une fois créée, je peux la modifier en cliquant dessus, ou copier son contenu."
 msgstr "Contenido de la nota.{linesBreak}Desde el menú anterior, una vez creada, puedo modificarla haciendo clic sobre ella o copiar su contenido."
 
-#: src/lib/error_formatter.tsx:758
+#: src/lib/error_formatter.tsx:767
 msgid "Contenu de la quête invalide"
 msgstr "Contenido de la misión inválido"
 
-#: src/lib/error_formatter.tsx:444
+#: src/lib/error_formatter.tsx:445
 msgid "Contenu du guide invalide"
 msgstr "Contenido de la guía inválido"
 
@@ -401,15 +401,15 @@ msgstr "Desanclar"
 msgid "Discord de Ganymède"
 msgstr "Discord de Ganymede"
 
-#: src/lib/error_formatter.tsx:683
+#: src/lib/error_formatter.tsx:692
 msgid "Données d'almanax malformées"
 msgstr "Datos del almanaque mal formados"
 
-#: src/lib/error_formatter.tsx:692
+#: src/lib/error_formatter.tsx:701
 msgid "Données d'objet malformées"
 msgstr "Datos del objeto mal formados"
 
-#: src/lib/error_formatter.tsx:767
+#: src/lib/error_formatter.tsx:776
 msgid "Données de quête malformées"
 msgstr "Datos de la misión mal formados"
 
@@ -425,7 +425,7 @@ msgstr "Duplicar el comando zaap"
 msgid "Dynamique (selon la fenêtre)"
 msgstr "Dinámica (según la ventana)"
 
-#: src/lib/error_formatter.tsx:570
+#: src/lib/error_formatter.tsx:571
 msgid "Échec de l'échange de tokens"
 msgstr "Error en el intercambio de tokens"
 
@@ -470,150 +470,151 @@ msgstr "Enviar un informe"
 msgid "Épingler"
 msgstr "Anclar"
 
-#: src/lib/error_formatter.tsx:682
 #: src/lib/error_formatter.tsx:691
-#: src/lib/error_formatter.tsx:699
-#: src/lib/error_formatter.tsx:707
-#: src/lib/error_formatter.tsx:715
-#: src/lib/error_formatter.tsx:723
-#: src/lib/error_formatter.tsx:739
+#: src/lib/error_formatter.tsx:700
+#: src/lib/error_formatter.tsx:708
+#: src/lib/error_formatter.tsx:716
+#: src/lib/error_formatter.tsx:724
+#: src/lib/error_formatter.tsx:732
+#: src/lib/error_formatter.tsx:748
 msgid "Erreur d'almanax"
 msgstr "Error del almanaque"
 
-#: src/lib/error_formatter.tsx:740
+#: src/lib/error_formatter.tsx:749
 msgid "Erreur d'almanax inconnue"
 msgstr "Error del almanaque desconocido"
 
-#: src/lib/error_formatter.tsx:533
-#: src/lib/error_formatter.tsx:541
-#: src/lib/error_formatter.tsx:549
-#: src/lib/error_formatter.tsx:557
-#: src/lib/error_formatter.tsx:569
-#: src/lib/error_formatter.tsx:577
-#: src/lib/error_formatter.tsx:584
+#: src/lib/error_formatter.tsx:534
+#: src/lib/error_formatter.tsx:542
+#: src/lib/error_formatter.tsx:550
+#: src/lib/error_formatter.tsx:558
+#: src/lib/error_formatter.tsx:570
+#: src/lib/error_formatter.tsx:578
+#: src/lib/error_formatter.tsx:586
+#: src/lib/error_formatter.tsx:593
 msgid "Erreur d'authentification"
 msgstr "Error de autenticación"
 
-#: src/lib/error_formatter.tsx:585
+#: src/lib/error_formatter.tsx:594
 msgid "Erreur d'authentification inconnue"
 msgstr "Error de autenticación desconocido"
 
-#: src/lib/error_formatter.tsx:826
-#: src/lib/error_formatter.tsx:834
-#: src/lib/error_formatter.tsx:842
+#: src/lib/error_formatter.tsx:835
+#: src/lib/error_formatter.tsx:843
+#: src/lib/error_formatter.tsx:851
 msgid "Erreur d'image"
 msgstr "Error de imagen"
 
-#: src/lib/error_formatter.tsx:843
+#: src/lib/error_formatter.tsx:852
 msgid "Erreur d'image inconnue"
 msgstr "Error de imagen desconocido"
 
-#: src/lib/error_formatter.tsx:213
-#: src/lib/error_formatter.tsx:221
-#: src/lib/error_formatter.tsx:229
-#: src/lib/error_formatter.tsx:238
-#: src/lib/error_formatter.tsx:246
-#: src/lib/error_formatter.tsx:255
-#: src/lib/error_formatter.tsx:264
-#: src/lib/error_formatter.tsx:270
+#: src/lib/error_formatter.tsx:214
+#: src/lib/error_formatter.tsx:222
+#: src/lib/error_formatter.tsx:230
+#: src/lib/error_formatter.tsx:239
+#: src/lib/error_formatter.tsx:247
+#: src/lib/error_formatter.tsx:256
+#: src/lib/error_formatter.tsx:265
+#: src/lib/error_formatter.tsx:271
 msgid "Erreur de configuration"
 msgstr "Error de configuración"
 
-#: src/lib/error_formatter.tsx:271
+#: src/lib/error_formatter.tsx:272
 msgid "Erreur de configuration inconnue"
 msgstr "Error de configuración desconocido"
 
-#: src/lib/error_formatter.tsx:313
+#: src/lib/error_formatter.tsx:314
 msgid "Erreur de format JSON"
 msgstr "Error de formato JSON"
 
-#: src/lib/error_formatter.tsx:336
-#: src/lib/error_formatter.tsx:344
-#: src/lib/error_formatter.tsx:352
-#: src/lib/error_formatter.tsx:360
-#: src/lib/error_formatter.tsx:368
-#: src/lib/error_formatter.tsx:377
-#: src/lib/error_formatter.tsx:385
-#: src/lib/error_formatter.tsx:394
-#: src/lib/error_formatter.tsx:403
-#: src/lib/error_formatter.tsx:411
-#: src/lib/error_formatter.tsx:419
-#: src/lib/error_formatter.tsx:427
-#: src/lib/error_formatter.tsx:435
-#: src/lib/error_formatter.tsx:443
-#: src/lib/error_formatter.tsx:451
-#: src/lib/error_formatter.tsx:459
-#: src/lib/error_formatter.tsx:468
-#: src/lib/error_formatter.tsx:477
-#: src/lib/error_formatter.tsx:485
-#: src/lib/error_formatter.tsx:493
-#: src/lib/error_formatter.tsx:501
-#: src/lib/error_formatter.tsx:509
-#: src/lib/error_formatter.tsx:517
-#: src/lib/error_formatter.tsx:524
+#: src/lib/error_formatter.tsx:337
+#: src/lib/error_formatter.tsx:345
+#: src/lib/error_formatter.tsx:353
+#: src/lib/error_formatter.tsx:361
+#: src/lib/error_formatter.tsx:369
+#: src/lib/error_formatter.tsx:378
+#: src/lib/error_formatter.tsx:386
+#: src/lib/error_formatter.tsx:395
+#: src/lib/error_formatter.tsx:404
+#: src/lib/error_formatter.tsx:412
+#: src/lib/error_formatter.tsx:420
+#: src/lib/error_formatter.tsx:428
+#: src/lib/error_formatter.tsx:436
+#: src/lib/error_formatter.tsx:444
+#: src/lib/error_formatter.tsx:452
+#: src/lib/error_formatter.tsx:460
+#: src/lib/error_formatter.tsx:469
+#: src/lib/error_formatter.tsx:478
+#: src/lib/error_formatter.tsx:486
+#: src/lib/error_formatter.tsx:494
+#: src/lib/error_formatter.tsx:502
+#: src/lib/error_formatter.tsx:510
+#: src/lib/error_formatter.tsx:518
+#: src/lib/error_formatter.tsx:525
 msgid "Erreur de guides"
 msgstr "Error de guías"
 
-#: src/lib/error_formatter.tsx:525
+#: src/lib/error_formatter.tsx:526
 msgid "Erreur de guides inconnue"
 msgstr "Error de guías desconocido"
 
-#: src/lib/error_formatter.tsx:784
-#: src/lib/error_formatter.tsx:792
-#: src/lib/error_formatter.tsx:800
-#: src/lib/error_formatter.tsx:808
-#: src/lib/error_formatter.tsx:816
+#: src/lib/error_formatter.tsx:793
+#: src/lib/error_formatter.tsx:801
+#: src/lib/error_formatter.tsx:809
+#: src/lib/error_formatter.tsx:817
+#: src/lib/error_formatter.tsx:825
 msgid "Erreur de mise à jour"
 msgstr "Error de actualización"
 
-#: src/lib/error_formatter.tsx:817
+#: src/lib/error_formatter.tsx:826
 msgid "Erreur de mise à jour inconnue"
 msgstr "Error de actualización desconocido"
 
-#: src/lib/error_formatter.tsx:623
-#: src/lib/error_formatter.tsx:631
-#: src/lib/error_formatter.tsx:638
+#: src/lib/error_formatter.tsx:632
+#: src/lib/error_formatter.tsx:640
+#: src/lib/error_formatter.tsx:647
 msgid "Erreur de notifications"
 msgstr "Error de notificaciones"
 
-#: src/lib/error_formatter.tsx:639
+#: src/lib/error_formatter.tsx:648
 msgid "Erreur de notifications inconnue"
 msgstr "Error de notificaciones desconocido"
 
-#: src/lib/error_formatter.tsx:749
-#: src/lib/error_formatter.tsx:757
+#: src/lib/error_formatter.tsx:758
 #: src/lib/error_formatter.tsx:766
-#: src/lib/error_formatter.tsx:774
+#: src/lib/error_formatter.tsx:775
+#: src/lib/error_formatter.tsx:783
 msgid "Erreur de quête"
 msgstr "Error de misión"
 
-#: src/lib/error_formatter.tsx:775
+#: src/lib/error_formatter.tsx:784
 msgid "Erreur de quête inconnue"
 msgstr "Error de misión desconocido"
 
-#: src/lib/error_formatter.tsx:647
-#: src/lib/error_formatter.tsx:655
+#: src/lib/error_formatter.tsx:656
 #: src/lib/error_formatter.tsx:664
-#: src/lib/error_formatter.tsx:671
+#: src/lib/error_formatter.tsx:673
+#: src/lib/error_formatter.tsx:680
 msgid "Erreur de rapport"
 msgstr "Error de informe"
 
-#: src/lib/error_formatter.tsx:672
+#: src/lib/error_formatter.tsx:681
 msgid "Erreur de rapport inconnue"
 msgstr "Error de informe desconocido"
 
-#: src/lib/error_formatter.tsx:852
-#: src/lib/error_formatter.tsx:860
-#: src/lib/error_formatter.tsx:868
-#: src/lib/error_formatter.tsx:876
+#: src/lib/error_formatter.tsx:861
+#: src/lib/error_formatter.tsx:869
+#: src/lib/error_formatter.tsx:877
+#: src/lib/error_formatter.tsx:885
 msgid "Erreur de version"
 msgstr "Error de versión"
 
-#: src/lib/error_formatter.tsx:877
+#: src/lib/error_formatter.tsx:886
 msgid "Erreur de version inconnue"
 msgstr "Error de versión desconocido"
 
-#: src/lib/error_formatter.tsx:665
+#: src/lib/error_formatter.tsx:674
 msgid "Erreur HTTP {code}"
 msgstr "Error HTTP {code}"
 
@@ -621,16 +622,16 @@ msgstr "Error HTTP {code}"
 msgid "Erreur inconnue"
 msgstr "Error desconocido"
 
-#: src/lib/error_formatter.tsx:285
-#: src/lib/error_formatter.tsx:296
-#: src/lib/error_formatter.tsx:305
-#: src/lib/error_formatter.tsx:312
-#: src/lib/error_formatter.tsx:320
-#: src/lib/error_formatter.tsx:327
+#: src/lib/error_formatter.tsx:286
+#: src/lib/error_formatter.tsx:297
+#: src/lib/error_formatter.tsx:306
+#: src/lib/error_formatter.tsx:313
+#: src/lib/error_formatter.tsx:321
+#: src/lib/error_formatter.tsx:328
 msgid "Erreur JSON"
 msgstr "Error JSON"
 
-#: src/lib/error_formatter.tsx:328
+#: src/lib/error_formatter.tsx:329
 msgid "Erreur JSON inconnue"
 msgstr "Error JSON desconocido"
 
@@ -667,7 +668,7 @@ msgstr "Error al actualizar las guías descargadas"
 msgid "Erreur lors du téléchargement du guide"
 msgstr "Error al descargar la guía"
 
-#: src/lib/error_formatter.tsx:656
+#: src/lib/error_formatter.tsx:665
 msgid "Erreur serveur lors de l'envoi du rapport"
 msgstr "Error del servidor al enviar el informe"
 
@@ -675,14 +676,14 @@ msgstr "Error del servidor al enviar el informe"
 msgid "Erreur système"
 msgstr "Error del sistema"
 
-#: src/lib/error_formatter.tsx:593
-#: src/lib/error_formatter.tsx:600
-#: src/lib/error_formatter.tsx:607
-#: src/lib/error_formatter.tsx:614
+#: src/lib/error_formatter.tsx:602
+#: src/lib/error_formatter.tsx:609
+#: src/lib/error_formatter.tsx:616
+#: src/lib/error_formatter.tsx:623
 msgid "Erreur utilisateur"
 msgstr "Error de usuario"
 
-#: src/lib/error_formatter.tsx:615
+#: src/lib/error_formatter.tsx:624
 msgid "Erreur utilisateur inconnue"
 msgstr "Error de usuario desconocido"
 
@@ -721,11 +722,11 @@ msgstr "Cerrar a la derecha"
 msgid "Fermer les autres"
 msgstr "Cerrar las otras"
 
-#: src/lib/error_formatter.tsx:214
+#: src/lib/error_formatter.tsx:215
 msgid "Fichier de configuration malformé"
 msgstr "Archivo de configuración mal formado"
 
-#: src/lib/error_formatter.tsx:386
+#: src/lib/error_formatter.tsx:387
 msgid "Fichier des guides récents malformé"
 msgstr "Archivo de guías recientes mal formado"
 
@@ -737,7 +738,7 @@ msgstr "Filtrar por idioma"
 msgid "Fin"
 msgstr "Fin"
 
-#: src/lib/error_formatter.tsx:306
+#: src/lib/error_formatter.tsx:307
 msgid "Format de données incorrect"
 msgstr "Formato de datos incorrecto"
 
@@ -761,15 +762,15 @@ msgstr "Grande"
 msgid "Guide"
 msgstr "Guía"
 
-#: src/lib/error_formatter.tsx:469
+#: src/lib/error_formatter.tsx:470
 msgid "Guide avec étapes malformé"
 msgstr "Guía con pasos mal formada"
 
-#: src/lib/error_formatter.tsx:486
+#: src/lib/error_formatter.tsx:487
 msgid "Guide introuvable dans le système"
 msgstr "Guía no encontrada en el sistema"
 
-#: src/lib/error_formatter.tsx:378
+#: src/lib/error_formatter.tsx:379
 msgid "Guide malformé"
 msgstr "Guía mal formada"
 
@@ -828,7 +829,7 @@ msgstr "Guías eliminadas"
 msgid "id <0>{0}</0>"
 msgstr "id <0>{0}</0>"
 
-#: src/lib/error_formatter.tsx:230
+#: src/lib/error_formatter.tsx:231
 msgid "Impossible d'accéder au dossier de configuration"
 msgstr "No se puede acceder a la carpeta de configuración"
 
@@ -840,11 +841,11 @@ msgstr "No se ha podido guardar el orden de las pestañas. Se ha restaurado el o
 msgid "Impossible d'envoyer le rapport : serveur inaccessible."
 msgstr "No se puede enviar el informe: servidor inaccesible."
 
-#: src/lib/error_formatter.tsx:809
+#: src/lib/error_formatter.tsx:818
 msgid "Impossible d'installer la mise à jour"
 msgstr "No se pudo instalar la actualización"
 
-#: src/lib/error_formatter.tsx:793
+#: src/lib/error_formatter.tsx:802
 msgid "Impossible d'obtenir le système de mise à jour"
 msgstr "No se puede obtener el sistema de actualización"
 
@@ -852,15 +853,15 @@ msgstr "No se puede obtener el sistema de actualización"
 msgid "Impossible d'ouvrir la fenêtre, ouverture dans le navigateur"
 msgstr "No se puede abrir la ventana, abriendo en el navegador"
 
-#: src/lib/error_formatter.tsx:510
+#: src/lib/error_formatter.tsx:511
 msgid "Impossible d'ouvrir le dossier"
 msgstr "No se puede abrir la carpeta"
 
-#: src/lib/error_formatter.tsx:534
+#: src/lib/error_formatter.tsx:535
 msgid "Impossible d'ouvrir le navigateur"
 msgstr "No se puede abrir el navegador"
 
-#: src/lib/error_formatter.tsx:550
+#: src/lib/error_formatter.tsx:551
 msgid "Impossible de charger l'authentification"
 msgstr "No se puede cargar la autenticación"
 
@@ -868,55 +869,59 @@ msgstr "No se puede cargar la autenticación"
 msgid "Impossible de charger les guides du serveur."
 msgstr "No se pueden cargar las guías del servidor."
 
-#: src/lib/error_formatter.tsx:835
+#: src/lib/error_formatter.tsx:844
 msgid "Impossible de convertir l'image"
 msgstr "No se puede convertir la imagen"
 
-#: src/lib/error_formatter.tsx:222
+#: src/lib/error_formatter.tsx:223
 msgid "Impossible de créer le dossier de configuration"
 msgstr "No se puede crear la carpeta de configuración"
 
-#: src/lib/error_formatter.tsx:412
+#: src/lib/error_formatter.tsx:413
 msgid "Impossible de créer le dossier des guides"
 msgstr "No se puede crear el directorio de guías"
 
-#: src/lib/error_formatter.tsx:353
+#: src/lib/error_formatter.tsx:354
 msgid "Impossible de lire le dossier des guides"
 msgstr "No se puede leer el directorio de guías"
 
-#: src/lib/error_formatter.tsx:345
+#: src/lib/error_formatter.tsx:346
 msgid "Impossible de lire le dossier des guides (glob)"
 msgstr "No se puede leer el directorio de guías (glob)"
 
-#: src/lib/error_formatter.tsx:369
+#: src/lib/error_formatter.tsx:370
 msgid "Impossible de lire le fichier des guides récents"
 msgstr "No se puede leer el archivo de guías recientes"
 
-#: src/lib/error_formatter.tsx:361
+#: src/lib/error_formatter.tsx:362
 msgid "Impossible de lire le fichier guide"
 msgstr "No se puede leer el archivo de guía"
 
-#: src/lib/error_formatter.tsx:558
+#: src/lib/error_formatter.tsx:559
 msgid "Impossible de nettoyer l'authentification"
 msgstr "No se puede limpiar la autenticación"
 
-#: src/lib/error_formatter.tsx:700
+#: src/lib/error_formatter.tsx:587
+msgid "Impossible de préparer la réception de la connexion"
+msgstr "No se puede preparar la recepción del inicio de sesión"
+
+#: src/lib/error_formatter.tsx:709
 msgid "Impossible de récupérer l'almanax"
 msgstr "No se puede recuperar el almanaque"
 
-#: src/lib/error_formatter.tsx:716
+#: src/lib/error_formatter.tsx:725
 msgid "Impossible de récupérer l'objet"
 msgstr "No se puede recuperar el objeto"
 
-#: src/lib/error_formatter.tsx:452
+#: src/lib/error_formatter.tsx:453
 msgid "Impossible de récupérer la liste des guides"
 msgstr "No se puede recuperar la lista de guías"
 
-#: src/lib/error_formatter.tsx:750
+#: src/lib/error_formatter.tsx:759
 msgid "Impossible de récupérer la quête"
 msgstr "No se puede recuperar la misión"
 
-#: src/lib/error_formatter.tsx:265
+#: src/lib/error_formatter.tsx:266
 msgid "Impossible de récupérer le profil actuel"
 msgstr "No se puede recuperar el perfil actual"
 
@@ -924,72 +929,72 @@ msgstr "No se puede recuperar el perfil actual"
 msgid "Impossible de récupérer le sommaire du guide."
 msgstr "No se pudo recuperar el resumen de la guía."
 
-#: src/lib/error_formatter.tsx:608
+#: src/lib/error_formatter.tsx:617
 msgid "Impossible de récupérer les informations utilisateur"
 msgstr "No se puede recuperar la información del usuario"
 
-#: src/lib/error_formatter.tsx:624
+#: src/lib/error_formatter.tsx:633
 msgid "Impossible de récupérer les notifications"
 msgstr "No se pueden recuperar las notificaciones"
 
-#: src/lib/error_formatter.tsx:256
+#: src/lib/error_formatter.tsx:257
 msgid "Impossible de réinitialiser la configuration"
 msgstr "No se puede restablecer la configuración"
 
-#: src/lib/error_formatter.tsx:542
+#: src/lib/error_formatter.tsx:543
 msgid "Impossible de sauvegarder l'authentification"
 msgstr "No se puede guardar la autenticación"
 
-#: src/lib/error_formatter.tsx:239
-#: src/lib/error_formatter.tsx:247
+#: src/lib/error_formatter.tsx:240
+#: src/lib/error_formatter.tsx:248
 msgid "Impossible de sauvegarder la configuration"
 msgstr "No se puede guardar la configuración"
 
-#: src/lib/error_formatter.tsx:428
+#: src/lib/error_formatter.tsx:429
 msgid "Impossible de sauvegarder le fichier des guides récents"
 msgstr "No se puede guardar el archivo de guías recientes"
 
-#: src/lib/error_formatter.tsx:420
+#: src/lib/error_formatter.tsx:421
 msgid "Impossible de sauvegarder le guide"
 msgstr "No se puede guardar la guía"
 
-#: src/lib/error_formatter.tsx:404
+#: src/lib/error_formatter.tsx:405
 msgid "Impossible de sérialiser le fichier des guides récents"
 msgstr "No se puede serializar el archivo de guías recientes"
 
-#: src/lib/error_formatter.tsx:395
+#: src/lib/error_formatter.tsx:396
 msgid "Impossible de sérialiser le guide"
 msgstr "No se puede serializar la guía"
 
-#: src/lib/error_formatter.tsx:321
+#: src/lib/error_formatter.tsx:322
 msgid "Impossible de sérialiser les données"
 msgstr "No se pueden serializar los datos"
 
-#: src/lib/error_formatter.tsx:502
+#: src/lib/error_formatter.tsx:503
 msgid "Impossible de supprimer le dossier guide"
 msgstr "No se puede eliminar la carpeta de la guía"
 
-#: src/lib/error_formatter.tsx:494
+#: src/lib/error_formatter.tsx:495
 msgid "Impossible de supprimer le fichier guide"
 msgstr "No se puede eliminar el archivo de la guía"
 
-#: src/lib/error_formatter.tsx:827
+#: src/lib/error_formatter.tsx:836
 msgid "Impossible de télécharger l'image"
 msgstr "No se puede descargar la imagen"
 
-#: src/lib/error_formatter.tsx:801
+#: src/lib/error_formatter.tsx:810
 msgid "Impossible de télécharger la mise à jour"
 msgstr "No se pudo descargar la actualización"
 
-#: src/lib/error_formatter.tsx:436
+#: src/lib/error_formatter.tsx:437
 msgid "Impossible de télécharger le guide"
 msgstr "No se puede descargar la guía"
 
-#: src/lib/error_formatter.tsx:853
+#: src/lib/error_formatter.tsx:862
 msgid "Impossible de vérifier la version sur GitHub"
 msgstr "No se puede verificar la versión en GitHub"
 
-#: src/lib/error_formatter.tsx:785
+#: src/lib/error_formatter.tsx:794
 #: src/routes/_app/guides/-index/actions_toolbar.tsx:50
 msgid "Impossible de vérifier les mises à jour"
 msgstr "No se pueden verificar las actualizaciones"
@@ -1087,7 +1092,7 @@ msgstr "enlace oculto"
 msgid "Limite de {MAX_PINNED_PER_PROFILE} guides épinglés atteinte."
 msgstr "Se ha alcanzado el límite de {MAX_PINNED_PER_PROFILE} guías ancladas."
 
-#: src/lib/error_formatter.tsx:478
+#: src/lib/error_formatter.tsx:479
 msgid "Liste des guides malformée"
 msgstr "Lista de guías mal formada"
 
@@ -1140,7 +1145,7 @@ msgstr "Modificar la nota"
 msgid "Mon guide est à jour"
 msgstr "Mi guía está actualizada"
 
-#: src/lib/error_formatter.tsx:518
+#: src/lib/error_formatter.tsx:519
 msgid "Motif de recherche invalide"
 msgstr "Patrón de búsqueda inválido"
 
@@ -1349,15 +1354,15 @@ msgstr "Restablecer"
 msgid "Réinitialiser la configuration"
 msgstr "Restablecer configuración"
 
-#: src/lib/error_formatter.tsx:632
+#: src/lib/error_formatter.tsx:641
 msgid "Réponse API invalide"
 msgstr "Respuesta de API inválida"
 
-#: src/lib/error_formatter.tsx:578
+#: src/lib/error_formatter.tsx:579
 msgid "Réponse de token invalide"
 msgstr "Respuesta de token inválida"
 
-#: src/lib/error_formatter.tsx:861
+#: src/lib/error_formatter.tsx:870
 msgid "Réponse GitHub malformée"
 msgstr "Respuesta de GitHub mal formada"
 
@@ -1378,8 +1383,8 @@ msgstr "Volver a conectarse"
 msgid "Sélectionner"
 msgstr "Seleccionar"
 
-#: src/lib/error_formatter.tsx:337
-#: src/lib/error_formatter.tsx:648
+#: src/lib/error_formatter.tsx:338
+#: src/lib/error_formatter.tsx:657
 msgid "Serveur inaccessible"
 msgstr "Servidor inaccesible"
 
@@ -1487,7 +1492,7 @@ msgstr "Completado"
 msgid "Thème"
 msgstr "Tema"
 
-#: src/lib/error_formatter.tsx:594
+#: src/lib/error_formatter.tsx:603
 msgid "Tokens d'authentification introuvables"
 msgstr "Tokens de autenticación no encontrados"
 
@@ -1540,11 +1545,11 @@ msgstr "Ocurrió un error al recuperar su información de usuario: {0}"
 msgid "Une erreur inattendue s'est produite"
 msgstr "Ha ocurrido un error inesperado"
 
-#: src/lib/error_formatter.tsx:601
+#: src/lib/error_formatter.tsx:610
 msgid "Utilisateur non connecté"
 msgstr "Usuario no conectado"
 
-#: src/lib/error_formatter.tsx:869
+#: src/lib/error_formatter.tsx:878
 msgid "Version invalide"
 msgstr "Versión inválida"
 
