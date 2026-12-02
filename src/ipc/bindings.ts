@@ -68,7 +68,7 @@ export type Notification = { id: number; text: string; displayAt: string; create
 
 export type NotificationsError = { Malformed: JsonError } | { SerializeViewedNotifications: JsonError } | { UnhandledIo: string } | { SaveViewedNotifications: string } | { FetchNotifications: string } | { ParseApiResponse: string }
 
-export type OAuthError = { OpenBrowser: string } | { SaveAuth: string } | { LoadAuth: string } | { CleanAuth: string } | { Json: JsonError } | { TokenExchange: string } | { InvalidTokenResponse: string }
+export type OAuthError = { OpenBrowser: string } | { SaveAuth: string } | { LoadAuth: string } | { CleanAuth: string } | { Json: JsonError } | { TokenExchange: string } | { InvalidTokenResponse: string } | { CallbackServer: string }
 
 export type OpenGuideStep = { step: number; progressionStep: number | null }
 

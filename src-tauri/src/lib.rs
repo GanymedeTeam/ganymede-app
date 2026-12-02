@@ -43,6 +43,8 @@ mod item;
 mod json;
 mod notifications;
 mod oauth;
+#[cfg(target_os = "linux")]
+mod oauth_loopback;
 mod opener;
 mod overlay;
 mod pinned_guides;

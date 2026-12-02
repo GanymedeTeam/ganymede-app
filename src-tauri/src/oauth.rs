@@ -14,10 +14,11 @@ use tauri_plugin_http::reqwest;
 use uuid::Uuid;
 
 pub const CLIENT_ID: &str = env!("GANYMEDE_CLIENT_ID");
-const REDIRECT_URI: &str = "ganymede://oauth/callback";
+#[cfg(not(target_os = "linux"))]
+const DEEP_LINK_REDIRECT_URI: &str = "ganymede://oauth/callback";
 
 // Stockage global en mémoire pour les états OAuth
-static OAUTH_STATES: LazyLock<Mutex<HashMap<String, String>>> =
+static OAUTH_STATES: LazyLock<Mutex<HashMap<String, OAuthState>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
 
 #[derive(Debug, Serialize, thiserror::Error, taurpc::specta::Type)]
@@ -37,6 +38,14 @@ pub enum Error {
     TokenExchange(String),
     #[error("invalid token response from server: {0}")]
     InvalidTokenResponse(String),
+    #[error("failed to start OAuth callback server: {0}")]
+    CallbackServer(String),
+}
+
+#[derive(Debug, Clone)]
+struct OAuthState {
+    code_verifier: String,
+    redirect_uri: String,
 }
 
 #[derive(Debug)]
@@ -93,9 +102,17 @@ impl OAuthApi for OAuthApiImpl {
         let (code_verifier, code_challenge) = generate_pkce_challenge();
         let state_id = Uuid::new_v4().to_string();
 
-        save_oauth_state_memory(&state_id, &code_verifier)?;
+        let redirect_uri = start_callback_receiver(&app_handle, &state_id).await?;
 
-        let auth_url = build_authorization_url(&code_challenge, &state_id);
+        save_oauth_state_memory(
+            &state_id,
+            OAuthState {
+                code_verifier,
+                redirect_uri: redirect_uri.clone(),
+            },
+        )?;
+
+        let auth_url = build_authorization_url(&code_challenge, &state_id, &redirect_uri);
         debug!("[OAuth] Opening authorization URL: {}", auth_url);
 
         crate::opener::open_url(&app_handle, &auth_url)
@@ -145,21 +162,37 @@ fn generate_pkce_challenge() -> (String, String) {
     (code_verifier, code_challenge)
 }
 
-fn build_authorization_url(code_challenge: &str, state: &str) -> String {
+#[cfg(target_os = "linux")]
+async fn start_callback_receiver<R: Runtime>(
+    app_handle: &AppHandle<R>,
+    state_id: &str,
+) -> Result<String, Error> {
+    crate::oauth_loopback::listen(app_handle.clone(), state_id.to_string()).await
+}
+
+#[cfg(not(target_os = "linux"))]
+async fn start_callback_receiver<R: Runtime>(
+    _app_handle: &AppHandle<R>,
+    _state_id: &str,
+) -> Result<String, Error> {
+    Ok(DEEP_LINK_REDIRECT_URI.to_string())
+}
+
+fn build_authorization_url(code_challenge: &str, state: &str, redirect_uri: &str) -> String {
     format!(
         "{}/oauth/authorize?response_type=code&client_id={}&code_challenge={}&code_challenge_method=S256&state={}&redirect_uri={}",
         GANYMEDE_WEBSITE,
         CLIENT_ID,
         code_challenge,
         state,
-        urlencoding::encode(REDIRECT_URI)
+        urlencoding::encode(redirect_uri)
     )
 }
 
 async fn exchange_code_for_tokens<R: Runtime>(
     app_handle: &AppHandle<R>,
     code: &str,
-    code_verifier: &str,
+    oauth_state: &OAuthState,
 ) -> Result<AuthTokens, Error> {
     debug!("[OAuth] Exchanging authorization code for tokens");
 
@@ -170,8 +203,8 @@ async fn exchange_code_for_tokens<R: Runtime>(
         ("grant_type", "authorization_code"),
         ("code", code),
         ("client_id", CLIENT_ID),
-        ("code_verifier", code_verifier),
-        ("redirect_uri", REDIRECT_URI),
+        ("code_verifier", oauth_state.code_verifier.as_str()),
+        ("redirect_uri", oauth_state.redirect_uri.as_str()),
     ];
 
     let response = http_client
@@ -231,8 +264,8 @@ pub async fn handle_oauth_callback_directly<R: Runtime>(
         state_id
     );
 
-    let code_verifier = load_oauth_state_memory(state_id)?;
-    let tokens = exchange_code_for_tokens(app_handle, code, &code_verifier).await?;
+    let oauth_state = load_oauth_state_memory(state_id)?;
+    let tokens = exchange_code_for_tokens(app_handle, code, &oauth_state).await?;
     save_auth_tokens(app_handle, &tokens)?;
     cleanup_oauth_state_memory(state_id);
 
@@ -250,16 +283,16 @@ pub async fn handle_oauth_callback_directly<R: Runtime>(
     Ok(())
 }
 
-fn save_oauth_state_memory(state_id: &str, code_verifier: &str) -> Result<(), Error> {
+fn save_oauth_state_memory(state_id: &str, oauth_state: OAuthState) -> Result<(), Error> {
     debug!("[OAuth] Saving OAuth state in memory with ID: {}", state_id);
     let mut states = OAUTH_STATES
         .lock()
         .map_err(|e| Error::SaveAuth(format!("Failed to lock OAuth states: {}", e)))?;
-    states.insert(state_id.to_string(), code_verifier.to_string());
+    states.insert(state_id.to_string(), oauth_state);
     Ok(())
 }
 
-fn load_oauth_state_memory(state_id: &str) -> Result<String, Error> {
+fn load_oauth_state_memory(state_id: &str) -> Result<OAuthState, Error> {
     debug!(
         "[OAuth] Loading OAuth state from memory with ID: {}",
         state_id
@@ -273,7 +306,7 @@ fn load_oauth_state_memory(state_id: &str) -> Result<String, Error> {
         .ok_or_else(|| Error::LoadAuth(format!("No OAuth state found for ID: {}", state_id)))
 }
 
-fn cleanup_oauth_state_memory(state_id: &str) {
+pub fn cleanup_oauth_state_memory(state_id: &str) {
     debug!(
         "[OAuth] Cleaning up OAuth state from memory with ID: {}",
         state_id

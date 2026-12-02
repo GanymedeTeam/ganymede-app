@@ -149,7 +149,8 @@ function isOAuthError(error: Record<string, unknown>): boolean {
     'LoadAuth' in error ||
     'CleanAuth' in error ||
     'Json' in error ||
-    'InvalidTokenResponse' in error
+    'InvalidTokenResponse' in error ||
+    'CallbackServer' in error
   )
 }
 
@@ -577,6 +578,14 @@ function formatOAuthError(error: OAuthError): FormattedError {
       type: t`Erreur d'authentification`,
       message: t`Réponse de token invalide`,
       details: error.InvalidTokenResponse,
+    }
+  }
+
+  if ('CallbackServer' in error) {
+    return {
+      type: t`Erreur d'authentification`,
+      message: t`Impossible de préparer la réception de la connexion`,
+      details: error.CallbackServer,
     }
   }
 
