@@ -1,9 +1,14 @@
-use crate::conf::Error as ConfError;
-use crate::oauth;
+use std::sync::Mutex;
+
 use log::{debug, error, info, warn};
 use regex::Regex;
 use serde::Serialize;
 use tauri::AppHandle;
+
+use crate::conf::Error as ConfError;
+use crate::oauth;
+
+static PENDING_OPEN_GUIDE: Mutex<Option<OpenGuideRequest>> = Mutex::new(None);
 
 #[derive(Debug, thiserror::Error, Serialize, taurpc::specta::Type)]
 #[specta(rename = "DeepLinkError")]
@@ -24,6 +29,14 @@ pub struct OpenGuideStep {
     pub progression_step: Option<u32>,
 }
 
+#[taurpc::ipc_type]
+#[derive(Debug)]
+pub struct OpenGuideRequest {
+    #[serde(rename = "guideId")]
+    pub guide_id: u32,
+    pub step: OpenGuideStep,
+}
+
 impl Default for OpenGuideStep {
     fn default() -> Self {
         OpenGuideStep {
@@ -32,23 +45,6 @@ impl Default for OpenGuideStep {
         }
     }
 }
-
-#[taurpc::procedures(
-    path = "deep_link",
-    event_trigger = DeepLinkApiEventTrigger,
-    export_to = "../src/ipc/bindings.ts"
-)]
-pub trait DeepLinkApi {
-    #[taurpc(event)]
-    #[taurpc(alias = "openGuideRequest")]
-    async fn open_guide_request(guide_id: u32, step: OpenGuideStep);
-}
-
-#[derive(Clone)]
-pub struct DeepLinkApiImpl;
-
-#[taurpc::resolvers]
-impl DeepLinkApi for DeepLinkApiImpl {}
 
 fn get_guide_current_step<R: tauri::Runtime>(
     app: &AppHandle<R>,
@@ -165,6 +161,13 @@ pub fn handle_deep_link_url<R: tauri::Runtime>(app: AppHandle<R>, url: &str) -> 
             guide_id, step
         );
 
+        // The webview may not listen yet (cold start), so the request is also kept
+        // until the frontend takes it.
+        set_pending_open_guide(Some(OpenGuideRequest {
+            guide_id,
+            step: step.clone(),
+        }));
+
         let event_trigger = DeepLinkApiEventTrigger::new(app);
         if let Err(e) = event_trigger.open_guide_request(guide_id, step) {
             warn!(
@@ -180,5 +183,39 @@ pub fn handle_deep_link_url<R: tauri::Runtime>(app: AppHandle<R>, url: &str) -> 
             "URL does not match expected pattern: {}",
             url
         )))
+    }
+}
+
+fn set_pending_open_guide(request: Option<OpenGuideRequest>) -> Option<OpenGuideRequest> {
+    match PENDING_OPEN_GUIDE.lock() {
+        Ok(mut pending) => std::mem::replace(&mut *pending, request),
+        Err(err) => {
+            error!("[DeepLink] Failed to lock pending guide request: {}", err);
+            None
+        }
+    }
+}
+
+#[taurpc::procedures(
+    path = "deep_link",
+    event_trigger = DeepLinkApiEventTrigger,
+    export_to = "../src/ipc/bindings.ts"
+)]
+pub trait DeepLinkApi {
+    #[taurpc(event)]
+    #[taurpc(alias = "openGuideRequest")]
+    async fn open_guide_request(guide_id: u32, step: OpenGuideStep);
+
+    #[taurpc(alias = "takePendingOpenGuide")]
+    async fn take_pending_open_guide() -> Option<OpenGuideRequest>;
+}
+
+#[derive(Clone)]
+pub struct DeepLinkApiImpl;
+
+#[taurpc::resolvers]
+impl DeepLinkApi for DeepLinkApiImpl {
+    async fn take_pending_open_guide(self) -> Option<OpenGuideRequest> {
+        set_pending_open_guide(None)
     }
 }

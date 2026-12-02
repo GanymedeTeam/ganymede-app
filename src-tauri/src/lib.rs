@@ -298,6 +298,21 @@ pub fn run() {
                     }
                 }
             });
+
+            // On Windows and Linux, the URL that started the app is read from argv when the
+            // plugin initializes, before the listener above exists.
+            #[cfg(any(windows, target_os = "linux"))]
+            if let Some(urls) = app.deep_link().get_current()? {
+                for url in urls {
+                    info!("[Lib] Deep link received at startup: {}", url);
+
+                    if let Err(err) = deep_link::handle_deep_link_url(app.handle().clone(), url.as_str()) {
+                        error!("[Lib] Failed to handle startup deep link URL: {:?}", err);
+                        #[cfg(not(debug_assertions))]
+                        capture_error(&err);
+                    }
+                }
+            }
         }
 
         Ok(())
